@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Privacy Policy · FuelConnect{% endblock %}
+{% block content %}
+<div class="card" style="padding:24px;max-width:760px;margin:20px auto">
+<h1 style="margin-top:0">Privacy Policy</h1>
+<p>FuelConnect connects petrol pump customers with useful digital products via
+QR codes. This policy explains what we collect and how we use it.</p>
+<h2 class="section-title">Data we collect</h2>
+<p>We process only the data needed to operate the marketplace: your mobile number
+(for OTP login and order delivery), email (optional), and the products you
+purchase. QR scan events record the pump and an anonymous session token —
+<strong>no device fingerprinting</strong> is performed.</p>
+<h2 class="section-title">Attribution &amp; tracking</h2>
+<p>When you scan a pump QR, a first-party attribution session links your
+subsequent purchase to that pump so commission can be paid. The session expires
+after 7 days and is not shared with third parties.</p>
+<h2 class="section-title">Marketing consent</h2>
+<p>We send product news and offers only with your explicit opt-in, which you can
+toggle any time in <a href="{% url 'privacy_settings' %}">privacy settings</a>.</p>
+<h2 class="section-title">Your rights</h2>
+<p>You can <a href="{% url 'privacy_settings' %}">export your data</a> as CSV and
+request account deletion. Deletion requests are reviewed within 30 days.</p>
+<h2 class="section-title">Security</h2>
+<p>Passwords are hashed. Download links are signed and expire. OTP verification
+is rate-limited. Admin access is role-based. Production deployments use HTTPS
+and private object storage for deliverable files.</p>
+<p class="muted">This is a demo platform and is not affiliated with any oil marketing company.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Partner dashboard — {{ partner.partner_id }}{% endblock %}
+{% block content %}
+<div class="hero" style="background:linear-gradient(120deg,#1f2937 0%,#374151 50%,#ff7a00 160%)">
+  <span class="badge" style="background:rgba(255,255,255,.2);color:#fff">Partner portal</span>
+  <h1>{{ partner.pump_name }} · {{ partner.partner_id }}</h1>
+  <p>{{ partner.city }}, {{ partner.state }} · commission rate {{ partner.commission_rate|floatformat:2 }}
+     · {{ ATTRIBUTION_WINDOW_DAYS }}-day attribution window.</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">QR scans</div><div class="v">{{ scans }}</div></div>
+  <div class="kpi"><div class="l">Unique visitors</div><div class="v">{{ unique_visitors }}</div></div>
+  <div class="kpi"><div class="l">Product views</div><div class="v">{{ product_views }}</div></div>
+  <div class="kpi"><div class="l">Add-to-cart</div><div class="v">{{ add_to_cart }}</div></div>
+  <div class="kpi"><div class="l">Total orders</div><div class="v">{{ orders }}</div></div>
+  <div class="kpi"><div class="l">Successful</div><div class="v">{{ successful }}</div></div>
+  <div class="kpi"><div class="l">Cancelled/refunded</div><div class="v">{{ cancelled }}</div></div>
+  <div class="kpi"><div class="l">Conversion</div><div class="v">{{ conversion }}%</div></div>
+  <div class="kpi"><div class="l">Gross sales</div><div class="v">₹{{ gross|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Commission earned</div><div class="v">₹{{ commission_total|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Pending comm.</div><div class="v">₹{{ pending|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Approved comm.</div><div class="v">₹{{ approved|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Paid comm.</div><div class="v">₹{{ paid|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Refund adjustments</div><div class="v">₹{{ refund_adjustments|floatformat:2 }}</div></div>
+</div>
+
+<h2 class="section-title">Sales — last 30 days</h2>
+<div class="card"><div class="body" style="padding:14px">
+  <div style="display:flex;align-items:flex-end;gap:3px;height:120px;overflow-x:auto">
+    {% for d in series %}
+      <div title="{{ d.date }}: ₹{{ d.sales|floatformat:2 }} ({{ d.count }} orders)"
+           style="flex:1 0 8px;height:{{ d.sales|floatformat:0 }}%;
+                  min-height:2px;max-height:120px;background:linear-gradient(180deg,#ff9d3d,#ff7a00);
+                  border-radius:3px 3px 0 0"></div>
+    {% endfor %}
+  </div>
+  <div class="muted" style="font-size:.78rem;margin-top:6px">Bar height scales to the day's gross sales (cap 120px).</div>
+</div></div>
+
+<h2 class="section-title">Best-selling products (attributed)</h2>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Product</th><th>Units sold</th><th>Revenue</th></tr></thead>
+  <tbody>
+  {% for b in best %}
+    <tr><td>{{ b.product_name }}</td><td>{{ b.units }}</td><td>₹{{ b.revenue|floatformat:2 }}</td></tr>
+  {% empty %}
+    <tr><td colspan="3" class="muted">No attributed sales yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<div class="row" style="margin-top:16px;flex-wrap:wrap">
+  <a class="btn btn-ghost" href="{% url 'partner_qr' %}">QR management</a>
+  <a class="btn btn-ghost" href="{% url 'partner_commissions' %}">Commission ledger</a>
+  <a class="btn btn-ghost" href="{% url 'partner_settlements' %}">Settlements</a>
+  <a class="btn btn-ghost" href="{% url 'partner_subscription' %}">Subscription</a>
+  <a class="btn btn-ghost" href="{% url 'partner_reports' %}">Reports</a>
+  <a class="btn btn-ghost" href="{% url 'partner_marketing' %}">Marketing tools</a>
+  <a class="btn btn-primary" href="{% url 'partner_statement_download' %}">Download statement (CSV)</a>
+</div>
+
+<h2 class="section-title">Monthly performance</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th>Month</th><th>Scans</th><th>Orders</th><th>Gross</th><th>Commission</th></tr></thead>
+  <tbody>
+  {% for m in monthly %}
+    <tr><td>{{ m.month }}</td><td>{{ m.scans }}</td><td>{{ m.orders }}</td>
+      <td>₹{{ m.gross|floatformat:2 }}</td><td>₹{{ m.commission|floatformat:2 }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}FuelConnect — Digital Marketplace{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>Useful digital products, where you fuel up.</h1>
+  <p>FuelConnect is a QR-powered digital marketplace. Scan a participating petrol
+     pump's QR code to open that pump's marketplace, or browse the full catalogue
+     here — fuel &amp; mileage calculators, maintenance trackers, road-trip
+     planners and more.</p>
+  <div class="row" style="margin-top:14px">
+    <a href="{% url 'product_list' %}" class="btn btn-green">Browse catalogue</a>
+    <a href="{% url 'product_list' %}?category=fuel-expense-management" class="btn btn-ghost" style="background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.4)">Fuel &amp; expense tools</a>
+  </div>
+</div>
+
+<h2 class="section-title">Try a pump landing page</h2>
+<div class="alert-disc">
+  Every partner gets a permanent QR code that resolves to
+  <code>/qr/scan/&lt;PARTNER_ID&gt;/</code>, which records a scan, creates an
+  attribution session, then redirects to the pump landing page. Try one:
+  <div class="row" style="margin-top:8px">
+    <a class="btn btn-primary" href="{% url 'qr_scan' code='DEL001' %}">Scan DEL001 (New Delhi)</a>
+    <a class="btn btn-primary" href="{% url 'qr_scan' code='RNC001' %}">Scan RNC001 (Ranchi)</a>
+    <a class="btn btn-primary" href="{% url 'qr_scan' code='BLR001' %}">Scan BLR001 (Bengaluru)</a>
+    <a class="btn btn-primary" href="{% url 'qr_scan' code='BOM001' %}">Scan BOM001 (Mumbai)</a>
+  </div>
+</div>
+
+<h2 class="section-title">Featured products</h2>
+<div class="grid cards">
+  {% for p in featured %}
+    <a class="card" href="{% url 'product_detail' slug=p.slug %}">
+      <div class="ph">⛽</div>
+      <div class="body">
+        <span class="badge">{{ p.get_format_display }}</span>
+        <h3>{{ p.name }}</h3>
+        <div class="muted">{{ p.category.name }}</div>
+        <div class="price">₹{{ p.effective_price }}</div>
+      </div>
+    </a>
+  {% empty %}
+    <p class="muted">No featured products yet.</p>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">Recently added</h2>
+<div class="grid cards">
+  {% for p in recent %}
+    <a class="card" href="{% url 'product_detail' slug=p.slug %}">
+      <div class="ph">🧰</div>
+      <div class="body">
+        <h3>{{ p.name }}</h3>
+        <div class="muted">{{ p.category.name }}</div>
+        <div class="price">₹{{ p.effective_price }}</div>
+      </div>
+    </a>
+  {% endfor %}
+</div>
+
+{% if discounted %}
+<h2 class="section-title">On discount</h2>
+<div class="grid cards">
+  {% for p in discounted %}
+    <a class="card" href="{% url 'product_detail' slug=p.slug %}">
+      <div class="ph">🏷️</div>
+      <div class="body">
+        <h3>{{ p.name }}</h3>
+        <span class="muted" style="text-decoration:line-through">₹{{ p.price }}</span>
+        <span class="price">₹{{ p.effective_price }}</span>
+      </div>
+    </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<h2 class="section-title">Categories</h2>
+<div class="grid cards">
+  {% for c in categories %}
+    <a class="card" href="{% url 'product_list' %}?category={{ c.slug }}">
+      <div class="body"><h3>{{ c.icon }} {{ c.name }}</h3></div>
+    </a>
+  {% endfor %}
+</div>
+{% endblock %}

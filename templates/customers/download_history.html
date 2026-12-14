@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Download History · FuelConnect{% endblock %}
+{% block content %}
+<h1 class="section-title">Download History</h1>
+{% if logs %}
+  <div class="table-scroll"><table>
+    <tr><th>Product</th><th>Order</th><th>Downloaded at</th><th>IP</th></tr>
+    {% for log in logs %}
+      <tr><td><a href="{% url 'product_detail' log.entitlement.product.slug %}">{{ log.entitlement.product.name }}</a></td>
+        <td>{{ log.entitlement.order.order_number }}</td>
+        <td>{{ log.downloaded_at|date:'Y-m-d H:i' }}</td>
+        <td class="muted">{{ log.ip_address|default:"—" }}</td></tr>
+    {% endfor %}
+  </table></div>
+{% else %}
+  <div class="card" style="padding:22px"><p class="muted">You have not downloaded anything yet.
+    Purchased products appear in your <a href="{% url 'library' %}">library</a>.</p></div>
+{% endif %}
+{% endblock %}

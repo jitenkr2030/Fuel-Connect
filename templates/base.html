@@ -1,0 +1,117 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ PLATFORM_NAME }}{% endblock %}</title>
+<style>
+  :root{
+    --fc-orange:#ff7a00; --fc-orange-dark:#e56a00; --fc-green:#16a34a;
+    --fc-ink:#1f2937; --fc-muted:#6b7280; --fc-line:#e5e7eb;
+    --fc-bg:#f8fafc; --fc-card:#ffffff; --fc-shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--fc-ink);background:var(--fc-bg);line-height:1.5}
+  a{color:var(--fc-orange-dark);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  header.nav{background:var(--fc-card);border-bottom:3px solid var(--fc-orange);box-shadow:var(--fc-shadow);position:sticky;top:0;z-index:20}
+  .nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--fc-ink)}
+  .brand .dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--fc-orange),var(--fc-green))}
+  .brand small{font-weight:500;color:var(--fc-muted);font-size:.7rem;display:block}
+  nav.links{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto;align-items:center}
+  nav.links a{color:var(--fc-ink);font-weight:600;font-size:.92rem}
+  .btn{display:inline-block;padding:9px 16px;border-radius:8px;font-weight:600;border:none;cursor:pointer;font-size:.92rem;text-decoration:none}
+  .btn-primary{background:var(--fc-orange);color:#fff}
+  .btn-primary:hover{background:var(--fc-orange-dark);text-decoration:none}
+  .btn-ghost{background:var(--fc-bg);color:var(--fc-ink);border:1px solid var(--fc-line)}
+  .btn-green{background:var(--fc-green);color:#fff}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:#fff3e0;color:var(--fc-orange-dark)}
+  .grid{display:grid;gap:16px}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .card{background:var(--fc-card);border:1px solid var(--fc-line);border-radius:12px;overflow:hidden;box-shadow:var(--fc-shadow);transition:transform .12s}
+  .card:hover{transform:translateY(-2px)}
+  .card .ph{height:120px;background:linear-gradient(135deg,#ffe9d2,#ffd6b0);display:flex;align-items:center;justify-content:center;font-size:2.2rem}
+  .card .body{padding:12px 14px}
+  .card h3{margin:.2em 0;font-size:1rem}
+  .price{font-weight:800;color:var(--fc-orange-dark)}
+  .muted{color:var(--fc-muted)}
+  table{width:100%;border-collapse:collapse;background:var(--fc-card);border-radius:10px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--fc-line);font-size:.92rem}
+  th{background:#fff7ed;color:var(--fc-orange-dark);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+  .table-scroll{overflow-x:auto}
+  .hero{background:linear-gradient(120deg,#ff7a00 0%,#ff9d3d 45%,#16a34a 130%);color:#fff;border-radius:16px;padding:28px 24px;margin:18px 0}
+  .hero h1{margin:0 0 .3em;font-size:clamp(1.4rem,4vw,2rem)}
+  .hero p{margin:0;opacity:.95;max-width:60ch}
+  .kpi{background:var(--fc-card);border:1px solid var(--fc-line);border-radius:10px;padding:14px}
+  .kpi .v{font-size:1.5rem;font-weight:800;color:var(--fc-orange-dark)}
+  .kpi .l{font-size:.78rem;color:var(--fc-muted);text-transform:uppercase;letter-spacing:.04em}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+  .section-title{font-size:1.15rem;font-weight:800;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+  .section-title::before{content:"";width:5px;height:18px;background:var(--fc-orange);border-radius:3px}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700}
+  .pill-ok{background:#dcfce7;color:#15803d}.pill-warn{background:#fef3c7;color:#b45309}
+  .pill-bad{background:#fee2e2;color:#b91c1c}.pill-info{background:#dbeafe;color:#1d4ed8}
+  .flash{padding:10px 14px;border-radius:8px;margin:12px 0;font-weight:600}
+  .flash-err{background:#fee2e2;color:#b91c1c}.flash-ok{background:#dcfce7;color:#15803d}
+  footer{margin-top:40px;border-top:1px solid var(--fc-line);padding:20px 0;color:var(--fc-muted);font-size:.85rem;text-align:center}
+  form.inline{display:inline}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input[type=text],input[type=password],input[type=tel],input[type=email],input[type=number],select{padding:9px 12px;border:1px solid var(--fc-line);border-radius:8px;font-size:.95rem;width:100%}
+  .field{margin-bottom:12px}.field label{display:block;font-weight:600;font-size:.85rem;margin-bottom:4px}
+  .alert-disc{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:14px;font-size:.85rem;color:#9a3412}
+  @media(max-width:640px){.hero{padding:20px 16px}.nav .wrap{padding:8px 12px}.brand{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a href="/" class="brand"><span class="dot"></span> FuelConnect <small>QR-powered digital marketplace</small></a>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="{% url 'product_list' %}">Catalogue</a>
+      <a href="{% url 'tool_index' %}">Tools</a>
+      <a href="{% url 'faq' %}">FAQ</a>
+      {% if request.session.partner_id %}
+        <a href="{% url 'pump_landing' code=request.session.partner_id %}"><span class="badge">Pump {{ request.session.partner_id }}</span></a>
+      {% endif %}
+      {% if user.is_authenticated %}
+        <a href="{% url 'library' %}">Library</a>
+        <a href="{% url 'order_list' %}">Orders</a>
+        <a href="{% url 'wishlist' %}">Wishlist</a>
+        <a href="{% url 'privacy_settings' %}">Privacy</a>
+        {% if user.partner_profile %}
+          <a href="{% url 'partner_home' %}">Partner</a>
+        {% endif %}
+        {% if user.creator_profile %}
+          <a href="{% url 'creator_dashboard' %}">Creator</a>
+        {% endif %}
+        {% if user.is_superuser or user.role == 'admin' or user.role == 'product_manager' or user.role == 'support' %}
+          <a href="{% url 'admin_dashboard' %}">Panel</a>
+        {% endif %}
+        <a href="{% url 'profile' %}">{{ user.username }}</a>
+        <a href="{% url 'logout' %}" class="btn btn-ghost">Logout</a>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-primary">Sign up</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <div class="wrap">
+    FuelConnect demo · Every QR scan is tracked and attributed ·
+    Illustrative 80:20 split before taxes, gateway fees &amp; refunds ·
+    Not affiliated with Indian Oil, BPCL, HPCL or any oil marketing company.
+  </div>
+</footer>
+</body>
+</html>

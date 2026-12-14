@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Commission ledger — {{ partner.partner_id }}{% endblock %}
+{% block content %}
+<h2 class="section-title">Commission ledger — {{ partner.partner_id }}</h2>
+<div class="kpis">
+  <div class="kpi"><div class="l">Pending</div><div class="v">₹{{ by_status.pending|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Approved</div><div class="v">₹{{ by_status.approved|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Paid</div><div class="v">₹{{ by_status.paid|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Reversed</div><div class="v">₹{{ by_status.reversed|floatformat:2 }}</div></div>
+</div>
+<div class="table-scroll" style="margin-top:12px">
+<table>
+  <thead><tr><th>Date</th><th>Order</th><th>Gross</th><th>Rate</th><th>Commission</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for c in ledger %}
+    <tr>
+      <td>{{ c.created_at|date:"Y-m-d" }}</td>
+      <td>{{ c.order_item.order.order_number }}</td>
+      <td>₹{{ c.gross|floatformat:2 }}</td>
+      <td>{{ c.rate|floatformat:2 }}</td>
+      <td>₹{{ c.amount|floatformat:2 }}</td>
+      <td>
+        {% if c.status == 'pending' %}<span class="pill pill-warn">Pending</span>
+        {% elif c.status == 'approved' %}<span class="pill pill-info">Approved</span>
+        {% elif c.status == 'paid' %}<span class="pill pill-ok">Paid</span>
+        {% else %}<span class="pill pill-bad">Reversed</span>{% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="muted">No commission entries yet. Sales attributed to your pump will appear here.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="muted" style="font-size:.85rem;margin-top:10px">
+  Illustrative 80:20 split: on a ₹99 sale, FuelConnect share ₹79.20, partner
+  commission ₹19.80 — before taxes, gateway costs, refunds and other agreed
+  adjustments. Minimum payout threshold ₹500.
+</p>
+{% endblock %}

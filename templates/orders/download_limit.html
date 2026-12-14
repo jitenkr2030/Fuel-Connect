@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Download limit reached{% endblock %}
+{% block content %}
+<h2 class="section-title">Download limit reached</h2>
+<div class="flash flash-err">
+  The download limit for <strong>{{ entitlement.product.name }}</strong> has been reached
+  ({{ entitlement.downloads_used }} / {{ entitlement.max_downloads }} downloads).
+  Re-download is allowed only within the permitted policy.
+</div>
+<p><a href="{% url 'library' %}">← Back to library</a></p>
+{% endblock %}

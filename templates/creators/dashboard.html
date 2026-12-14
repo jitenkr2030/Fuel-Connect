@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Creator dashboard · {{ creator.display_name }}{% endblock %}
+{% block content %}
+<div class="hero" style="background:linear-gradient(120deg,#7c3aed,#ff7a00 160%);padding:16px 20px">
+  <h1>{{ creator.display_name }}</h1>
+  <p>{% if creator.verified %}<span class="pill pill-ok">Verified</span>{% else %}
+    <span class="pill pill-warn">Pending verification</span>{% endif %} ·
+    revenue share default 60%</p>
+</div>
+<div class="row" style="margin:10px 0">
+  <a class="btn btn-primary" href="{% url 'creator_upload' %}">Upload a product</a>
+  <a class="btn btn-ghost" href="{% url 'creator_earnings' %}">Earnings ledger</a>
+  <a class="btn btn-ghost" href="{% url 'creator_payout_request' %}">Request payout</a>
+</div>
+<div class="kpis">
+  <div class="kpi"><div class="l">Total earnings</div><div class="v">₹{{ total|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Pending</div><div class="v">₹{{ pending|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Paid</div><div class="v">₹{{ paid|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Products</div><div class="v">{{ products|length }}</div></div>
+</div>
+
+<h2 class="section-title">Your products</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th>Product</th><th>Price</th><th>Revenue share</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for cp in products %}
+    <tr><td>{{ cp.product.name }}</td><td>₹{{ cp.product.price }}</td>
+      <td>{{ cp.revenue_share|floatformat:2 }}</td>
+      <td><span class="pill {% if cp.status == 'approved' %}pill-ok{% elif cp.status == 'rejected' %}pill-bad{% else %}pill-warn{% endif %}">{{ cp.get_status_display }}</span></td></tr>
+  {% empty %}<tr><td colspan="4" class="muted">No products yet. Upload one to get started.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+
+<h2 class="section-title">Payout requests</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th>Amount</th><th>Status</th><th>Requested</th></tr></thead>
+  <tbody>
+  {% for pr in payouts %}
+    <tr><td>₹{{ pr.amount|floatformat:2 }}</td>
+      <td><span class="pill {% if pr.status == 'paid' %}pill-ok{% else %}pill-warn{% endif %}">{{ pr.get_status_display }}</span></td>
+      <td>{{ pr.created_at|date:'Y-m-d' }}</td></tr>
+  {% empty %}<tr><td colspan="3" class="muted">No payout requests yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

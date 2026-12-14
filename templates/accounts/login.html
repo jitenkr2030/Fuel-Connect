@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Login — FuelConnect{% endblock %}
+{% block content %}
+<h2 class="section-title">Login</h2>
+{% if error %}<div class="flash flash-err">{{ error }}</div>{% endif %}
+<form method="post" style="max-width:360px">{% csrf_token %}
+  <div class="field"><label>Username</label><input type="text" name="username" required></div>
+  <div class="field"><label>Password</label><input type="password" name="password" required></div>
+  <button class="btn btn-primary" type="submit">Login</button>
+</form>
+<div class="alert-disc" style="margin-top:14px;max-width:360px">
+  <strong>Demo accounts</strong> (seeded):
+  <div class="muted" style="margin-top:4px">
+    Customer → <code>rahul</code> / <code>fuel123</code><br>
+    Partner (DEL001) → <code>del001</code> / <code>pump123</code><br>
+    Admin → <code>admin</code> / <code>admin123</code>
+  </div>
+</div>
+<p style="margin-top:10px">No account? <a href="{% url 'register' %}">Sign up</a></p>
+{% endblock %}

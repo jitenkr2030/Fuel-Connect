@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} · Interactive tool{% endblock %}
+{% block content %}
+<div class="hero" style="padding:18px 20px">
+  <h1>{{ product.name }}</h1>
+  <p>{{ product.short_description }}</p>
+</div>
+
+<div class="card" style="padding:18px">
+  {% if tool == 'fuel_expense' %}
+    <h2>Fuel Expense Calculator</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="field"><label>Fuel price (₹/litre)</label><input type="number" id="price" value="96.5" step="0.01"></div>
+      <div class="field"><label>Litres filled</label><input type="number" id="litres" value="30" step="0.01"></div>
+      <div class="field"><label>Distance (km)</label><input type="number" id="dist" value="350" step="0.01"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calcFuel()">Calculate</button>
+    <div id="out" class="kpi" style="margin-top:14px;display:none"></div>
+    <script>
+    function calcFuel(){
+      const p=+document.getElementById('price').value, l=+document.getElementById('litres').value, d=+document.getElementById('dist').value;
+      if(!p||!l||!d){alert('Please fill all fields');return;}
+      const total=p*l, perKm=total/d, perLitre=d/l;
+      document.getElementById('out').style.display='block';
+      document.getElementById('out').innerHTML=
+        '<div class="kpis"><div class="kpi"><div class="v">₹'+total.toFixed(2)+'</div><div class="l">Total expense</div></div>'+
+        '<div class="kpi"><div class="v">₹'+perKm.toFixed(2)+'</div><div class="l">Cost per km</div></div>'+
+        '<div class="kpi"><div class="v">'+perLitre.toFixed(2)+'</div><div class="l">Km per litre</div></div></div>';
+    }
+    </script>
+
+  {% elif tool == 'mileage' %}
+    <h2>Vehicle Mileage Calculator</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="field"><label>Distance travelled (km)</label><input type="number" id="dist" value="420" step="0.01"></div>
+      <div class="field"><label>Fuel consumed (litres)</label><input type="number" id="fuel" value="28" step="0.01"></div>
+      <div class="field"><label>Previous mileage (km/l)</label><input type="number" id="prev" value="15" step="0.01"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calcMileage()">Calculate</button>
+    <div id="out" class="kpi" style="margin-top:14px;display:none"></div>
+    <script>
+    function calcMileage(){
+      const d=+document.getElementById('dist').value, f=+document.getElementById('fuel').value, prev=+document.getElementById('prev').value;
+      if(!d||!f){alert('Please fill distance and fuel');return;}
+      const ml=d/f, diff=ml-prev;
+      document.getElementById('out').style.display='block';
+      document.getElementById('out').innerHTML=
+        '<div class="kpis"><div class="kpi"><div class="v">'+ml.toFixed(2)+'</div><div class="l">Km per litre</div></div>'+
+        '<div class="kpi"><div class="v">'+(diff>=0?'+':'')+diff.toFixed(2)+'</div><div class="l">vs previous</div></div></div>'+
+        (diff<0?'<p class="muted" style="margin-top:10px">Your mileage dropped. Consider a service check.</p>':'<p class="muted" style="margin-top:10px">Good — mileage improved or held steady.</p>');
+    }
+    </script>
+
+  {% elif tool == 'ev_vs_petrol' %}
+    <h2>EV vs Petrol Cost Calculator</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="field"><label>Monthly distance (km)</label><input type="number" id="km" value="1200" step="1"></div>
+      <div class="field"><label>Petrol price (₹/litre)</label><input type="number" id="pp" value="96.5" step="0.01"></div>
+      <div class="field"><label>Petrol mileage (km/l)</label><input type="number" id="pm" value="15" step="0.01"></div>
+      <div class="field"><label>Electricity tariff (₹/unit)</label><input type="number" id="ep" value="8" step="0.01"></div>
+      <div class="field"><label>EV efficiency (km/kWh)</label><input type="number" id="em" value="7" step="0.01"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calcEV()">Compare</button>
+    <div id="out" class="kpi" style="margin-top:14px;display:none"></div>
+    <script>
+    function calcEV(){
+      const km=+document.getElementById('km').value, pp=+document.getElementById('pp').value, pm=+document.getElementById('pm').value,
+            ep=+document.getElementById('ep').value, em=+document.getElementById('em').value;
+      if(!km||!pm||!em){alert('Fill all fields');return;}
+      const petrol=(km/pm)*pp, ev=(km/em)*ep, save=petrol-ev;
+      document.getElementById('out').style.display='block';
+      document.getElementById('out').innerHTML=
+        '<div class="kpis"><div class="kpi"><div class="v">₹'+petrol.toFixed(0)+'</div><div class="l">Petrol / month</div></div>'+
+        '<div class="kpi"><div class="v">₹'+ev.toFixed(0)+'</div><div class="l">EV / month</div></div>'+
+        '<div class="kpi"><div class="v">₹'+save.toFixed(0)+'</div><div class="l">Monthly saving</div></div></div>'+
+        '<p class="muted" style="margin-top:10px">Annual saving ≈ ₹'+(save*12).toFixed(0)+' (before battery & maintenance assumptions).</p>';
+    }
+    </script>
+
+  {% elif tool == 'fuel_budget' %}
+    <h2>Monthly Fuel Budget Planner</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="field"><label>Expected travel (km/month)</label><input type="number" id="km" value="900" step="1"></div>
+      <div class="field"><label>Vehicle mileage (km/l)</label><input type="number" id="ml" value="15" step="0.01"></div>
+      <div class="field"><label>Fuel price (₹/litre)</label><input type="number" id="pr" value="96.5" step="0.01"></div>
+      <div class="field"><label>Planned budget (₹)</label><input type="number" id="bud" value="6000" step="1"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calcBudget()">Plan</button>
+    <div id="out" class="kpi" style="margin-top:14px;display:none"></div>
+    <script>
+    function calcBudget(){
+      const km=+document.getElementById('km').value, ml=+document.getElementById('ml').value,
+            pr=+document.getElementById('pr').value, bud=+document.getElementById('bud').value;
+      if(!km||!ml){alert('Fill travel and mileage');return;}
+      const need=km/ml*pr, diff=bud-need;
+      document.getElementById('out').style.display='block';
+      const cls=diff>=0?'pill-ok':'pill-bad';
+      document.getElementById('out').innerHTML=
+        '<div class="kpis"><div class="kpi"><div class="v">₹'+need.toFixed(0)+'</div><div class="l">Estimated spend</div></div>'+
+        '<div class="kpi"><div class="v">₹'+diff.toFixed(0)+'</div><div class="l">vs budget</div></div></div>'+
+        '<p style="margin-top:10px"><span class="pill '+cls+'">'+(diff>=0?'Within budget':'Over budget')+'</span></p>';
+    }
+    </script>
+
+  {% elif tool == 'emi' %}
+    <h2>EMI Calculator</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="field"><label>Loan amount (₹)</label><input type="number" id="amt" value="500000" step="1"></div>
+      <div class="field"><label>Annual interest (%)</label><input type="number" id="rate" value="9.5" step="0.01"></div>
+      <div class="field"><label>Tenure (months)</label><input type="number" id="ten" value="60" step="1"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calcEMI()">Calculate</button>
+    <div id="out" class="kpi" style="margin-top:14px;display:none"></div>
+    <script>
+    function calcEMI(){
+      const P=+document.getElementById('amt').value, r=+document.getElementById('rate').value/1200, n=+document.getElementById('ten').value;
+      if(!P||!n){alert('Fill amount and tenure');return;}
+      const emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+      const total=emi*n, interest=total-P;
+      document.getElementById('out').style.display='block';
+      document.getElementById('out').innerHTML=
+        '<div class="kpis"><div class="kpi"><div class="v">₹'+emi.toFixed(0)+'</div><div class="l">Monthly EMI</div></div>'+
+        '<div class="kpi"><div class="v">₹'+total.toFixed(0)+'</div><div class="l">Total payable</div></div>'+
+        '<div class="kpi"><div class="v">₹'+interest.toFixed(0)+'</div><div class="l">Total interest</div></div></div>';
+    }
+    </script>
+
+  {% elif tool == 'trip_cost' %}
+    <h2>Trip Cost Calculator</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="field"><label>Trip distance (km)</label><input type="number" id="dist" value="600" step="1"></div>
+      <div class="field"><label>Mileage (km/l)</label><input type="number" id="ml" value="14" step="0.01"></div>
+      <div class="field"><label>Fuel price (₹/l)</label><input type="number" id="pr" value="96.5" step="0.01"></div>
+      <div class="field"><label>Tolls (₹)</label><input type="number" id="toll" value="300" step="1"></div>
+      <div class="field"><label>Food & stay (₹)</label><input type="number" id="food" value="1500" step="1"></div>
+    </div>
+    <button class="btn btn-primary" onclick="calcTrip()">Calculate</button>
+    <div id="out" class="kpi" style="margin-top:14px;display:none"></div>
+    <script>
+    function calcTrip(){
+      const d=+document.getElementById('dist').value, ml=+document.getElementById('ml').value,
+            pr=+document.getElementById('pr').value, toll=+document.getElementById('toll').value, food=+document.getElementById('food').value;
+      if(!d||!ml){alert('Fill distance and mileage');return;}
+      const fuel=d/ml*pr, total=fuel+toll+food;
+      document.getElementById('out').style.display='block';
+      document.getElementById('out').innerHTML=
+        '<div class="kpis"><div class="kpi"><div class="v">₹'+fuel.toFixed(0)+'</div><div class="l">Fuel cost</div></div>'+
+        '<div class="kpi"><div class="v">₹'+(toll+food).toFixed(0)+'</div><div class="l">Tolls + food/stay</div></div>'+
+        '<div class="kpi"><div class="v">₹'+total.toFixed(0)+'</div><div class="l">Trip total</div></div></div>'+
+        '<p class="muted" style="margin-top:10px">Cost per km ≈ ₹'+(total/d).toFixed(2)+'</p>';
+    }
+    </script>
+  {% endif %}
+
+  <hr style="margin:18px 0;border:none;border-top:1px solid var(--fc-line)">
+  <p class="muted">This tool runs entirely in your browser. Open it any time from your
+    <a href="{% url 'library' %}">library</a>.</p>
+</div>
+{% endblock %}

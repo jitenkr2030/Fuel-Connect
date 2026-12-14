@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_number }} — FuelConnect{% endblock %}
+{% block content %}
+<div style="margin-top:18px"><a href="{% url 'order_list' %}">← All orders</a></div>
+<div class="flash flash-ok" style="margin-top:10px">✅ Payment successful! Your digital products are now available in your <a href="{% url 'library' %}">library</a>.</div>
+
+<div class="card" style="margin-top:10px"><div class="body" style="padding:18px 20px">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <h1 style="margin:0;font-size:1.4rem">Receipt · {{ order.order_number }}</h1>
+      <div class="muted">{{ order.created_at|date:"Y-m-d H:i" }}</div>
+    </div>
+    <div>
+      {% if order.partner %}<span class="badge">Attributed to {{ order.partner.partner_id }}</span>{% endif %}
+      <span class="pill pill-ok">Paid</span>
+    </div>
+  </div>
+
+  <div class="table-scroll" style="margin-top:12px">
+  <table>
+    <thead><tr><th>Product</th><th>Format</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+    <tbody>
+    {% for it in order.items.all %}
+      <tr>
+        <td>{{ it.product_name }}</td>
+        <td>{{ it.product.get_format_display }}</td>
+        <td>{{ it.quantity }}</td>
+        <td>₹{{ it.unit_price }}</td>
+        <td>₹{{ it.line_total }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <div class="row" style="justify-content:flex-end;margin-top:10px;gap:24px">
+    <div>Subtotal: <strong>₹{{ order.subtotal }}</strong></div>
+    <div>GST (18%): <strong>₹{{ order.tax }}</strong></div>
+    <div>Total paid: <strong style="font-size:1.2rem;color:var(--fc-orange-dark)">₹{{ order.total }}</strong></div>
+  </div>
+
+  <p class="muted" style="margin-top:12px;font-size:.85rem">
+    Payment was simulated (gateway txn {{ order.payments.first.gateway_txn_id }}).
+    In production this is verified through a server-side gateway webhook.
+  </p>
+</div></div>
+
+<a class="btn btn-primary" href="{% url 'library' %}">Go to your library →</a>
+{% endblock %}

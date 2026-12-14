@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Interactive Calculators · FuelConnect{% endblock %}
+{% block content %}
+<div class="hero"><h1>Interactive Calculators</h1>
+  <p>Real, working web tools. Buy once, open any time from your library.</p></div>
+<div class="grid cards">
+  {% for p in products %}
+    <a href="{% url 'run_tool' p.slug %}" class="card">
+      <div class="ph">🧮</div>
+      <div class="body"><h3>{{ p.name }}</h3><p class="muted" style="font-size:.85rem">{{ p.short_description }}</p>
+        <span class="price">₹{{ p.effective_price }}</span></div>
+    </a>
+  {% empty %}
+    <p class="muted">No calculator tools available yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}QR codes — {{ partner.partner_id }}{% endblock %}
+{% block content %}
+<h2 class="section-title">QR code management — {{ partner.partner_id }}</h2>
+<div class="row">
+  <a class="btn btn-ghost" href="?regenerate=1">Regenerate artwork</a>
+  <a class="btn btn-ghost" href="{% url 'partner_marketing' %}">Marketing tools</a>
+  <a class="btn btn-ghost" href="{% url 'partner_home' %}">← Dashboard</a>
+</div>
+
+<div class="card" style="padding:16px;margin-top:12px">
+  <h3 style="margin-top:0">Create a campaign QR code</h3>
+  <p class="muted">Add a campaign-specific QR for a different counter or promotion. The destination
+    stays your pump landing page; the campaign tag is tracked on every scan.</p>
+  <form method="post" class="row">{% csrf_token %}
+    <input type="hidden" name="action" value="create_campaign">
+    <input type="text" name="campaign" placeholder="Campaign name e.g. monsoon" style="max-width:220px">
+    <input type="text" name="location_label" placeholder="Location label e.g. Counter 2" style="max-width:220px">
+    <button class="btn btn-primary">Create campaign QR</button>
+  </form>
+</div>
+
+<div class="grid cards" style="margin-top:12px">
+  {% for q in qr_codes %}
+    <div class="card">
+      <div class="body" style="padding:14px;text-align:center">
+        <img src="{% url 'qr_image' code=q.code %}" alt="QR {{ q.code }}" width="150" height="150" style="border:1px solid var(--fc-line);border-radius:8px">
+        <h3>{{ q.code }}</h3>
+        <div class="muted">{{ q.landing_url }}</div>
+        <div class="muted" style="font-size:.8rem">Campaign: {{ q.campaign|default:"—" }}</div>
+        {% if q.status == 'active' %}<span class="pill pill-ok">Active</span>{% else %}<span class="pill pill-warn">{{ q.get_status_display }}</span>{% endif %}
+        <div class="muted" style="font-size:.78rem;margin-top:6px">Scans: {{ q.scans.count }}</div>
+        <div class="row" style="margin-top:8px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-ghost" href="{% url 'partner_qr_svg' q.code %}">SVG</a>
+          <a class="btn btn-ghost" href="{% url 'partner_qr_pdf' q.code %}">PDF standee</a>
+          <a class="btn btn-ghost" href="{% url 'partner_poster' q.code %}">Poster</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="muted">No QR codes. An admin can generate one from the Django admin.</p>
+  {% endfor %}
+</div>
+<div class="alert-disc" style="margin-top:12px">
+  The destination URL is permanent. Regenerating the artwork does not change
+  where the QR resolves. Multiple QR codes per approved location and
+  campaign-specific QR codes are supported. Artwork is downloadable as PNG
+  (display), vector SVG and a print-ready PDF standee.
+</div>
+{% endblock %}
+

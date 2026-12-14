@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}My Wishlist · FuelConnect{% endblock %}
+{% block content %}
+<h1 class="section-title">My Wishlist</h1>
+{% if products %}
+  <div class="grid cards">
+    {% for p in products %}
+      <div class="card">
+        <a href="{% url 'product_detail' p.slug %}"><div class="ph">{{ p.category.icon }}</div>
+        <div class="body"><h3>{{ p.name }}</h3>
+          <span class="price">₹{{ p.effective_price }}</span></div></a>
+        <div class="body" style="padding-top:0">
+          <form method="post" action="{% url 'wishlist_remove' p.id %}" class="inline">
+            {% csrf_token %}<button class="btn btn-ghost" style="width:100%">Remove</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card" style="padding:22px"><p class="muted">Your wishlist is empty.
+    <a href="{% url 'product_list' %}">Browse the catalogue</a> and save products you like.</p></div>
+{% endif %}
+{% endblock %}

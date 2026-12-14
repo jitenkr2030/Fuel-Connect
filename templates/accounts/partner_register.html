@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Partner Registration · FuelConnect{% endblock %}
+{% block content %}
+<div class="wrap" style="max-width:560px;margin:24px auto">
+  {% if submitted %}
+    <div class="card" style="padding:22px">
+      <div class="flash flash-ok">Application received! Your partner ID is
+        <strong>{{ partner_id }}</strong> (pending verification).</div>
+      <p class="muted">A FuelConnect admin will review your pump and activate your account.
+        Once active, your permanent QR code is generated automatically.</p>
+      <a href="{% url 'login' %}" class="btn btn-primary">Continue to login</a>
+    </div>
+  {% else %}
+    <div class="hero" style="padding:18px"><h1>Become a FuelConnect partner</h1>
+      <p>List your petrol pump. Get a permanent QR code and earn commission on every
+        attributed sale.</p></div>
+    <div class="card" style="padding:18px">
+      {% if error %}<div class="flash flash-err">{{ error }}</div>{% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div class="field"><label>Pump name *</label><input type="text" name="pump_name" required></div>
+          <div class="field"><label>Owner name *</label><input type="text" name="owner_name" required></div>
+          <div class="field"><label>Mobile *</label><input type="tel" name="mobile" required></div>
+          <div class="field"><label>Email</label><input type="email" name="email"></div>
+          <div class="field"><label>City *</label><input type="text" name="city" required></div>
+          <div class="field"><label>State</label><input type="text" name="state"></div>
+          <div class="field"><label>Pincode</label><input type="text" name="pincode"></div>
+        </div>
+        <div class="field"><label>Address</label><input type="text" name="address"></div>
+        <button class="btn btn-primary">Submit application</button>
+      </form>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

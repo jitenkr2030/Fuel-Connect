@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}FAQ · FuelConnect{% endblock %}
+{% block content %}
+<div class="hero"><h1>Frequently Asked Questions</h1>
+  <p>Quick answers about orders, payments, downloads and refunds.</p></div>
+<form method="get" class="row" style="margin:12px 0">
+  <input type="text" name="q" value="{{ q|default:'' }}" placeholder="Search the FAQ…"
+         style="max-width:420px">
+  <button class="btn btn-primary">Search</button>
+  <a href="{% url 'faq' %}" class="btn btn-ghost">Clear</a>
+</form>
+{% if grouped %}
+  {% for cat, items in grouped.items %}
+    <h2 class="section-title">{{ cat }}</h2>
+    <div class="grid">
+      {% for f in items %}
+        <div class="card" style="padding:14px"><strong>{{ f.question }}</strong>
+          <p class="muted" style="margin:.4em 0 0">{{ f.answer }}</p></div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="card" style="padding:22px"><p class="muted">No FAQ entries match your search.
+    <a href="{% url 'ticket_create' %}">Open a support ticket</a> and we will help.</p></div>
+{% endif %}
+<p style="margin-top:18px">Can't find your answer? <a href="{% url 'ticket_create' %}">Contact support</a>.</p>
+{% endblock %}

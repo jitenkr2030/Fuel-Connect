@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Support Tickets · FuelConnect{% endblock %}
+{% block content %}
+<h1 class="section-title">My Support Tickets</h1>
+<p><a href="{% url 'ticket_create' %}" class="btn btn-primary">Open a new ticket</a></p>
+{% if tickets %}
+  <div class="table-scroll"><table>
+    <tr><th>#</th><th>Subject</th><th>Status</th><th>Refund?</th><th>Opened</th></tr>
+    {% for t in tickets %}
+      <tr><td><a href="{% url 'ticket_detail' t.pk %}">{{ t.pk }}</a></td>
+        <td><a href="{% url 'ticket_detail' t.pk %}">{{ t.subject }}</a></td>
+        <td><span class="pill {% if t.status == 'resolved' or t.status == 'closed' %}pill-ok{% elif t.status == 'answered' %}pill-info{% else %}pill-warn{% endif %}">{{ t.get_status_display }}</span></td>
+        <td>{{ t.is_refund_request|yesno:"Yes,No" }}</td>
+        <td>{{ t.created_at|date:'Y-m-d' }}</td></tr>
+    {% endfor %}
+  </table></div>
+{% else %}
+  <div class="card" style="padding:22px"><p class="muted">No tickets yet.</p></div>
+{% endif %}
+{% endblock %}

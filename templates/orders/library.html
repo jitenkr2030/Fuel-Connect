@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Your library — FuelConnect{% endblock %}
+{% block content %}
+<h2 class="section-title">Purchased products library</h2>
+<p class="muted">Automatic delivery after confirmed payment. Secure download links with download limits where appropriate.</p>
+
+{% if entitlements %}
+<div class="grid cards">
+  {% for e in entitlements %}
+    <div class="card">
+      <div class="ph">📄</div>
+      <div class="body">
+        <span class="badge">{{ e.product.get_format_display }}</span>
+        <h3>{{ e.product.name }}</h3>
+        <div class="muted">Order {{ e.order.order_number }}</div>
+        <div class="muted" style="font-size:.8rem">Downloads: {{ e.downloads_used }} / {{ e.max_downloads }}</div>
+        {% if e.can_download %}
+          {% if e.product.format == 'calculator' %}
+            <a class="btn btn-primary" href="{% url 'run_tool' e.product.slug %}" style="margin-top:8px">Open tool</a>
+          {% else %}
+            <a class="btn btn-primary" href="{% url 'download_product' entitlement_id=e.pk %}" style="margin-top:8px">Download</a>
+          {% endif %}
+        {% else %}
+          <span class="pill pill-warn" style="margin-top:8px">Limit reached</span>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">No purchases yet. <a href="{% url 'product_list' %}">Browse the catalogue →</a></p>
+{% endif %}
+{% endblock %}

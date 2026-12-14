@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Reports — {{ partner.partner_id }}{% endblock %}
+{% block content %}
+<div class="hero" style="padding:16px 20px"><h1>Monthly performance report</h1>
+  <p>{{ partner.pump_name }} · {{ partner.partner_id }}</p></div>
+<a class="btn btn-ghost" href="{% url 'partner_home' %}">← Dashboard</a>
+
+<h2 class="section-title">Monthly breakdown (12 months)</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th>Month</th><th>Scans</th><th>Orders</th><th>Gross (₹)</th><th>Commission (₹)</th></tr></thead>
+  <tbody>
+  {% for m in monthly %}
+    <tr><td>{{ m.month }}</td><td>{{ m.scans }}</td><td>{{ m.orders }}</td>
+      <td>{{ m.gross|floatformat:2 }}</td><td>{{ m.commission|floatformat:2 }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+<h2 class="section-title">Best-selling products</h2>
+<div class="table-scroll"><table>
+  <thead><tr><th>Product</th><th>Units</th><th>Revenue (₹)</th></tr></thead>
+  <tbody>
+  {% for b in best %}
+    <tr><td>{{ b.product_name }}</td><td>{{ b.units }}</td><td>{{ b.revenue|floatformat:2 }}</td></tr>
+  {% empty %}<tr><td colspan="3" class="muted">No attributed sales yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+
+<div class="kpis" style="margin-top:14px">
+  <div class="kpi"><div class="l">Cancelled/refunded orders</div><div class="v">{{ cancelled }}</div></div>
+  <div class="kpi"><div class="l">Refund commission adjustments</div><div class="v">₹{{ refund_adj|floatformat:2 }}</div></div>
+</div>
+<p style="margin-top:12px"><a class="btn btn-primary" href="{% url 'partner_statement_download' %}">Download full statement (CSV)</a></p>
+{% endblock %}

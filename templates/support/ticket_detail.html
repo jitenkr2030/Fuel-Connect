@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Ticket #{{ ticket.pk }} · FuelConnect{% endblock %}
+{% block content %}
+<div class="wrap" style="max-width:680px;margin:20px auto">
+  <div class="card" style="padding:18px">
+    <h2 style="margin-top:0">{{ ticket.subject }}</h2>
+    <p class="muted">Status:
+      <span class="pill {% if ticket.status == 'resolved' or ticket.status == 'closed' %}pill-ok{% elif ticket.status == 'answered' %}pill-info{% else %}pill-warn{% endif %}">{{ ticket.get_status_display }}</span>
+      {% if ticket.is_refund_request %} · <span class="pill pill-bad">Refund request</span>{% endif %}
+    </p>
+    {% if ticket.order %}<p class="muted">Related order:
+      <a href="{% url 'order_receipt' ticket.order.order_number %}">{{ ticket.order.order_number }}</a></p>{% endif %}
+  </div>
+  <h3 class="section-title">Conversation</h3>
+  {% for m in ticket.messages.all %}
+    <div class="card" style="padding:12px 14px;margin-bottom:10px;border-left:4px solid {% if m.staff %}var(--fc-orange){% else %}var(--fc-green){% endif %}">
+      <p class="muted" style="font-size:.78rem;margin:0 0 4px">
+        {% if m.staff %}Support team{% else %}You{% endif %} · {{ m.created_at|date:'Y-m-d H:i' }}</p>
+      <p style="margin:0">{{ m.body|linebreaksbr }}</p>
+    </div>
+  {% endfor %}
+  <div class="card" style="padding:14px">
+    <form method="post">{% csrf_token %}
+      <div class="field"><label>Reply</label>
+        <textarea name="body" rows="4" required style="width:100%;padding:9px 12px;border:1px solid var(--fc-line);border-radius:8px"></textarea></div>
+      <button class="btn btn-primary">Send reply</button>
+      <a href="{% url 'ticket_list' %}" class="btn btn-ghost">Back</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

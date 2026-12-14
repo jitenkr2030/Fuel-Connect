@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel · FuelConnect{% endblock %}
+{% block content %}
+<div class="hero" style="background:linear-gradient(120deg,#1f2937,#374151 60%,#ff7a00 170%)">
+  <span class="badge" style="background:rgba(255,255,255,.2);color:#fff">Platform control</span>
+  <h1>FuelConnect Admin Dashboard</h1>
+  <p>Platform-wide KPIs across customers, partners, orders, commissions and subscriptions.</p>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="l">Customers</div><div class="v">{{ customers }}</div></div>
+  <div class="kpi"><div class="l">New (30d)</div><div class="v">{{ new_customers }}</div></div>
+  <div class="kpi"><div class="l">Active partners</div><div class="v">{{ partners }}</div></div>
+  <div class="kpi"><div class="l">QR scans</div><div class="v">{{ scans }}</div></div>
+  <div class="kpi"><div class="l">Orders</div><div class="v">{{ orders }}</div></div>
+  <div class="kpi"><div class="l">Paid orders</div><div class="v">{{ paid_orders }}</div></div>
+  <div class="kpi"><div class="l">Conversion</div><div class="v">{{ conversion }}%</div></div>
+  <div class="kpi"><div class="l">Gross sales</div><div class="v">₹{{ gross|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Commission paid</div><div class="v">₹{{ commission_paid|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Commission pending</div><div class="v">₹{{ commission_pending|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Subscription revenue</div><div class="v">₹{{ sub_revenue|floatformat:2 }}</div></div>
+  <div class="kpi"><div class="l">Refunds</div><div class="v">{{ refunds }}</div></div>
+  <div class="kpi"><div class="l">Refund rate</div><div class="v">{{ refund_rate }}%</div></div>
+</div>
+
+<h2 class="section-title">Sales — last 30 days</h2>
+<div class="card"><div class="body" style="padding:14px">
+  <div style="display:flex;align-items:flex-end;gap:3px;height:120px;overflow-x:auto">
+    {% for d in series %}
+      <div title="{{ d.date }}: ₹{{ d.sales|floatformat:2 }}"
+           style="flex:1 0 8px;height:{{ d.sales|floatformat:0 }}%;min-height:2px;max-height:120px;
+                  background:linear-gradient(180deg,#ff9d3d,#ff7a00);border-radius:3px 3px 0 0"></div>
+    {% endfor %}
+  </div>
+</div></div>
+
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+  <div>
+    <h2 class="section-title">Top pumps</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Pump</th><th>Orders</th><th>Gross</th></tr></thead>
+      <tbody>{% for p in top_pumps %}
+        <tr><td>{{ p.partner__partner_id }} {{ p.partner__pump_name }}</td>
+          <td>{{ p.orders }}</td><td>₹{{ p.gross|floatformat:2 }}</td></tr>
+      {% empty %}<tr><td colspan="3" class="muted">No data.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2 class="section-title">Top products</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Product</th><th>Units</th><th>Revenue</th></tr></thead>
+      <tbody>{% for p in top_products %}
+        <tr><td>{{ p.product_name }}</td><td>{{ p.units }}</td><td>₹{{ p.revenue|floatformat:2 }}</td></tr>
+      {% empty %}<tr><td colspan="3" class="muted">No data.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2 class="section-title">Top categories</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Category</th><th>Revenue</th></tr></thead>
+      <tbody>{% for c in top_categories %}
+        <tr><td>{{ c.product__category__name }}</td><td>₹{{ c.revenue|floatformat:2 }}</td></tr>
+      {% empty %}<tr><td colspan="2" class="muted">No data.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </div>
+</div>
+
+<h2 class="section-title">Reports</h2>
+<p><a href="{% url 'reports_index' %}" class="btn btn-primary">Open reports centre</a>
+  <a href="/admin/" class="btn btn-ghost">Django admin (CRUD)</a></p>
+{% endblock %}

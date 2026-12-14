@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Open a Ticket · FuelConnect{% endblock %}
+{% block content %}
+<div class="wrap" style="max-width:560px;margin:20px auto">
+  <div class="card" style="padding:22px">
+    <h2 style="margin-top:0">Open a support ticket</h2>
+    {% if error %}<div class="flash flash-err">{{ error }}</div>{% endif %}
+    <form method="post">{% csrf_token %}
+      <div class="field"><label>Subject *</label><input type="text" name="subject" required></div>
+      <div class="field"><label>Related order (optional)</label>
+        <select name="order"><option value="">— none —</option>
+          {% for o in orders %}<option value="{{ o.order_number }}">{{ o.order_number }} (₹{{ o.total }})</option>{% endfor %}
+        </select></div>
+      <div class="field"><label>Details *</label>
+        <textarea name="body" rows="6" required style="width:100%;padding:9px 12px;border:1px solid var(--fc-line);border-radius:8px"></textarea></div>
+      <label class="row"><input type="checkbox" name="is_refund_request">
+        <span>This is a refund request</span></label>
+      <button class="btn btn-primary" style="margin-top:10px">Submit ticket</button>
+      <a href="{% url 'ticket_list' %}" class="btn btn-ghost">Back</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

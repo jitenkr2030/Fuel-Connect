@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Become a Creator · FuelConnect{% endblock %}
+{% block content %}
+<div class="wrap" style="max-width:520px;margin:24px auto">
+  <div class="hero" style="padding:18px"><h1>Become a FuelConnect creator</h1>
+    <p>Upload digital products, get reviewed, and earn a revenue share on every
+      attributed sale across our pump network.</p></div>
+  <div class="card" style="padding:18px">
+    <form method="post">{% csrf_token %}
+      <div class="field"><label>Display name</label><input type="text" name="display_name" required></div>
+      <div class="field"><label>Bio</label>
+        <textarea name="bio" rows="4" style="width:100%;padding:9px 12px;border:1px solid var(--fc-line);border-radius:8px"></textarea></div>
+      <button class="btn btn-primary">Register as creator</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

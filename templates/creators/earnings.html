@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Earnings · {{ creator.display_name }}{% endblock %}
+{% block content %}
+<h1 class="section-title">Earnings ledger</h1>
+<p><a href="{% url 'creator_dashboard' %}" class="btn btn-ghost">← Dashboard</a></p>
+<div class="table-scroll"><table>
+  <thead><tr><th>Date</th><th>Order</th><th>Product</th><th>Gross</th><th>Rate</th><th>Earning</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for e in earnings %}
+    <tr><td>{{ e.created_at|date:'Y-m-d' }}</td>
+      <td>{{ e.order_item.order.order_number }}</td>
+      <td>{{ e.order_item.product_name }}</td>
+      <td>₹{{ e.gross|floatformat:2 }}</td>
+      <td>{{ e.rate|floatformat:2 }}</td>
+      <td>₹{{ e.amount|floatformat:2 }}</td>
+      <td><span class="pill {% if e.status == 'paid' %}pill-ok{% else %}pill-warn{% endif %}">{{ e.get_status_display }}</span></td></tr>
+  {% empty %}<tr><td colspan="7" class="muted">No earnings yet. Approved products earn on every attributed sale.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

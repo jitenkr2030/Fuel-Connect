@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Settlements — {{ partner.partner_id }}{% endblock %}
+{% block content %}
+<h2 class="section-title">Settlements — {{ partner.partner_id }}</h2>
+<div class="row" style="margin-bottom:12px">
+  <form method="post" class="inline">{% csrf_token %}
+    <input type="hidden" name="action" value="request">
+    <button class="btn btn-primary" onclick="return confirm('Request a settlement payout for all approved commission?')">Request payout</button>
+  </form>
+  <a class="btn btn-ghost" href="{% url 'partner_statement_download' %}">Download statement (CSV)</a>
+  <a class="btn btn-ghost" href="{% url 'partner_home' %}">← Dashboard</a>
+</div>
+<p class="muted">A payout request batches all your <strong>approved</strong> commission not yet settled,
+  once the ₹500 minimum threshold is met. An admin then approves and records the bank transfer.</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Period</th><th>Amount</th><th>Status</th><th>Bank reference</th><th>Created</th></tr></thead>
+  <tbody>
+  {% for s in settlements %}
+    <tr>
+      <td>{{ s.period_start }} → {{ s.period_end }}</td>
+      <td>₹{{ s.amount|floatformat:2 }}</td>
+      <td>
+        {% if s.status == 'paid' %}<span class="pill pill-ok">Paid</span>
+        {% elif s.status == 'approved' %}<span class="pill pill-info">Approved</span>
+        {% else %}<span class="pill pill-warn">{{ s.get_status_display }}</span>{% endif %}
+      </td>
+      <td>{{ s.bank_reference|default:"—" }}</td>
+      <td>{{ s.created_at|date:"Y-m-d" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5" class="muted">No settlements yet. Approved commission is paid out in batches once the ₹500 minimum payout threshold is met.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

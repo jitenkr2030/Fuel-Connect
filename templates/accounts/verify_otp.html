@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Verify OTP · FuelConnect{% endblock %}
+{% block content %}
+<div class="wrap" style="max-width:420px;margin:30px auto">
+  <div class="card" style="padding:22px">
+    <h2 style="margin-top:0">Verify your mobile number</h2>
+    {% if mobile %}<p class="muted">An OTP was sent to <strong>{{ mobile }}</strong>.</p>{% endif %}
+    {% if error %}<div class="flash flash-err">{{ error }}</div>{% endif %}
+    {% if resent %}<div class="flash flash-ok">A new OTP has been sent.</div>{% endif %}
+    {% if demo_code %}
+      <div class="alert-disc">Demo mode: your OTP is <strong>{{ demo_code }}</strong>
+        (a real deployment sends this via SMS, rate-limited).</div>
+    {% endif %}
+    <form method="post" action="{% url 'verify_otp' %}">
+      {% csrf_token %}
+      <div class="field"><label>6-digit OTP</label>
+        <input type="text" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+               placeholder="e.g. 123456" autofocus></div>
+      <button class="btn btn-primary" style="width:100%">Verify &amp; continue</button>
+    </form>
+    <form method="post" action="{% url 'resend_otp' %}" class="inline" style="margin-top:10px">
+      {% csrf_token %}
+      <button class="btn btn-ghost" style="width:100%">Resend OTP</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Marketing tools — {{ partner.partner_id }}{% endblock %}
+{% block content %}
+<div class="hero" style="padding:16px 20px"><h1>Marketing tools</h1>
+  <p>Download print-ready artwork, create campaign QR codes and promote your pump.</p></div>
+<a class="btn btn-ghost" href="{% url 'partner_home' %}">← Dashboard</a>
+
+<h2 class="section-title">QR artwork downloads</h2>
+<div class="grid cards">
+  {% for q in qr_codes %}
+    <div class="card"><div class="body" style="padding:14px;text-align:center">
+      <img src="{% url 'qr_image' code=q.code %}" width="120" height="120"
+           style="border:1px solid var(--fc-line);border-radius:8px">
+      <h3>{{ q.code }}</h3>
+      <div class="muted" style="font-size:.78rem">{{ q.campaign|default:"Main" }}</div>
+      <div class="row" style="justify-content:center;margin-top:8px;flex-wrap:wrap">
+        <a class="btn btn-ghost" href="{% url 'partner_qr_svg' q.code %}">SVG</a>
+        <a class="btn btn-ghost" href="{% url 'partner_qr_pdf' q.code %}">PDF standee</a>
+        <a class="btn btn-ghost" href="{% url 'partner_poster' q.code %}">Poster</a>
+      </div>
+    </div></div>
+  {% empty %}<p class="muted">No QR codes yet.</p>{% endfor %}
+</div>
+
+<h2 class="section-title">WhatsApp share link</h2>
+<div class="card" style="padding:14px">
+  <p class="muted">Share your pump marketplace on WhatsApp:</p>
+  <p><a class="btn btn-green" target="_blank" rel="noopener"
+        href="https://wa.me/?text=Scan%20my%20FuelConnect%20QR%20or%20visit%20{{ request.scheme }}://{{ request.get_host }}{% url 'qr_scan' partner.partner_id %}">
+    Share on WhatsApp</a></p>
+</div>
+
+<h2 class="section-title">Promotional banner</h2>
+<div class="card" style="padding:24px;background:linear-gradient(120deg,#ff7a00,#16a34a);color:#fff;border-radius:12px">
+  <h2 style="margin:0">{{ partner.pump_name }}</h2>
+  <p style="margin:.3em 0">Scan to get fuel &amp; mileage calculators, maintenance trackers
+    and more — right where you fuel up.</p>
+  <p style="margin:0;font-weight:700">FuelConnect · {{ partner.partner_id }}</p>
+</div>
+<p class="muted" style="margin-top:10px"><a href="{% url 'partner_qr' %}">Create a new campaign QR →</a></p>
+{% endblock %}

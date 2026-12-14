@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Profile — FuelConnect{% endblock %}
+{% block content %}
+<h2 class="section-title">Your profile</h2>
+<div class="card"><div class="body" style="padding:18px 20px">
+  <div class="row" style="gap:24px;flex-wrap:wrap">
+    <div><strong>Username:</strong> {{ user.username }}</div>
+    <div><strong>Name:</strong> {{ user.get_full_name|default:"—" }}</div>
+    <div><strong>Mobile:</strong> {{ user.mobile|default:"—" }}</div>
+    <div><strong>Email:</strong> {{ user.email|default:"—" }}</div>
+    <div><strong>Role:</strong> {{ user.get_role_display }}</div>
+    <div><strong>OTP verified:</strong> {{ user.otp_verified|yesno:"yes,no" }}</div>
+  </div>
+</div></div>
+<h2 class="section-title">Quick links</h2>
+<div class="row">
+  <a class="btn btn-ghost" href="{% url 'library' %}">My library</a>
+  <a class="btn btn-ghost" href="{% url 'order_list' %}">My orders</a>
+  {% if user.partner_profile %}<a class="btn btn-ghost" href="{% url 'partner_home' %}">Partner dashboard</a>{% endif %}
+  <a class="btn btn-ghost" href="{% url 'logout' %}">Logout</a>
+</div>
+{% endblock %}

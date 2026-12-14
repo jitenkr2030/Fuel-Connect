@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="padding:24px;text-align:center">
+  <h2>This tool is locked</h2>
+  <p class="muted">Purchase <strong>{{ product.name }}</strong> to unlock the interactive calculator.</p>
+  <a href="{% url 'product_detail' product.slug %}" class="btn btn-primary">View product</a>
+</div>
+{% endblock %}

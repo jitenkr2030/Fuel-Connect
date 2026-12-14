@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · FuelConnect{% endblock %}
+{% block content %}
+<div class="hero" style="padding:14px 20px"><h1 style="margin:0">{{ title }}</h1></div>
+<div class="row" style="margin:10px 0">
+  {% if title == 'Daily Sales Report' or title == 'Monthly Sales Report' %}
+    <a class="btn btn-ghost {% if fmt == 'daily' %}btn-primary{% endif %}" href="?fmt=daily">Daily</a>
+    <a class="btn btn-ghost {% if fmt == 'monthly' %}btn-primary{% endif %}" href="?fmt=monthly">Monthly</a>
+  {% endif %}
+  <a class="btn btn-green" href="?export=csv{% if fmt %}&fmt={{ fmt }}{% endif %}">Export CSV</a>
+  <a class="btn btn-ghost" href="{% url 'reports_index' %}">← Reports</a>
+</div>
+<div class="table-scroll"><table>
+  <thead><tr>{% for h in header %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+  {% empty %}<tr><td colspan="{{ header|length }}" class="muted">No data yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

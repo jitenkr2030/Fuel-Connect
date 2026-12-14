@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Catalogue — FuelConnect{% endblock %}
+{% block content %}
+<div class="row" style="justify-content:space-between;align-items:flex-end">
+  <h2 class="section-title" style="margin:18px 0 8px">
+    {% if selected_category %}{{ selected_category.icon }} {{ selected_category.name }}{% else %}All products{% endif %}
+  </h2>
+  <form method="get" class="row" style="gap:6px">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search products..." style="width:200px">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+</div>
+
+<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">
+  <a class="btn {% if not selected_category %}btn-primary{% else %}btn-ghost{% endif %}" href="{% url 'product_list' %}">All</a>
+  {% for c in categories %}
+    <a class="btn {% if selected_category and selected_category.slug == c.slug %}btn-primary{% else %}btn-ghost{% endif %}"
+       href="{% url 'product_list' %}?category={{ c.slug }}">{{ c.icon }} {{ c.name }}</a>
+  {% endfor %}
+</div>
+
+<div class="grid cards">
+  {% for p in products %}
+    <a class="card" href="{% url 'product_detail' slug=p.slug %}">
+      <div class="ph">⛽</div>
+      <div class="body">
+        <span class="badge">{{ p.get_format_display }}</span>
+        {% if p.featured %}<span class="badge" style="background:#dcfce7;color:#15803d">Featured</span>{% endif %}
+        {% if p.is_bundle %}<span class="badge" style="background:#dbeafe;color:#1d4ed8">Bundle</span>{% endif %}
+        <h3>{{ p.name }}</h3>
+        <div class="muted">{{ p.category.name }}</div>
+        {% if p.discount_price %}
+          <span class="muted" style="text-decoration:line-through">₹{{ p.price }}</span>
+        {% endif %}
+        <span class="price">₹{{ p.effective_price }}</span>
+      </div>
+    </a>
+  {% empty %}
+    <p class="muted">No products match your search.</p>
+  {% endfor %}
+</div>
+{% endblock %}

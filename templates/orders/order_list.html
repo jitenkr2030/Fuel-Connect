@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Your orders — FuelConnect{% endblock %}
+{% block content %}
+<h2 class="section-title">Your orders</h2>
+{% if orders %}
+<div class="table-scroll">
+<table>
+  <thead><tr><th>Order</th><th>Date</th><th>Partner</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td><a href="{% url 'order_receipt' order_number=o.order_number %}">{{ o.order_number }}</a></td>
+      <td>{{ o.created_at|date:"Y-m-d H:i" }}</td>
+      <td>{{ o.partner.partner_id|default:"—" }}</td>
+      <td>{{ o.items.count }}</td>
+      <td>₹{{ o.total }}</td>
+      <td>
+        {% if o.status == 'paid' %}<span class="pill pill-ok">Paid</span>
+        {% elif o.status == 'cancelled' %}<span class="pill pill-bad">Cancelled</span>
+        {% elif o.status == 'refunded' %}<span class="pill pill-warn">Refunded</span>
+        {% else %}<span class="pill pill-info">{{ o.get_status_display }}</span>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="muted">You have no orders yet. <a href="{% url 'product_list' %}">Browse the catalogue →</a></p>
+{% endif %}
+{% endblock %}

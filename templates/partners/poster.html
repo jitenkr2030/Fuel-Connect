@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}QR standee — {{ qr.code }}{% endblock %}
+{% block content %}
+<div style="max-width:480px;margin:20px auto;background:#fff;border:1px solid var(--fc-line);border-radius:12px;overflow:hidden">
+  <div style="background:linear-gradient(120deg,#ff7a00,#ff9d3d);color:#fff;padding:18px;text-align:center">
+    <h1 style="margin:0;font-size:1.6rem">FuelConnect</h1>
+    <p style="margin:.2em 0;font-size:.95rem">Scan to open this pump marketplace</p>
+  </div>
+  <div style="text-align:center;padding:20px">
+    <img src="{% url 'qr_image' code=qr.code %}" width="280" height="280"
+         style="border:1px solid var(--fc-line);border-radius:8px">
+    <h2 style="margin:.4em 0">{{ partner.pump_name }}</h2>
+    <p class="muted">Partner ID: {{ partner.partner_id }} · {{ partner.city }}</p>
+  </div>
+  <div style="background:#fff7ed;padding:12px;text-align:center;font-size:.8rem;color:#9a3412">
+    Every scan is tracked and attributed · Not affiliated with any oil marketing company
+  </div>
+</div>
+<p style="text-align:center">
+  <a class="btn btn-primary" href="{% url 'partner_qr_pdf' qr.code %}">Download print-ready PDF</a>
+  <button class="btn btn-ghost" onclick="window.print()">Print this page</button>
+</p>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Sign up — FuelConnect{% endblock %}
+{% block content %}
+<h2 class="section-title">Create your customer account</h2>
+{% if error %}<div class="flash flash-err">{{ error }}</div>{% endif %}
+<form method="post" style="max-width:420px">{% csrf_token %}
+  <div class="field"><label>Full name</label><input type="text" name="name" required></div>
+  <div class="field"><label>Username</label><input type="text" name="username" required></div>
+  <div class="field"><label>Mobile number</label><input type="tel" name="mobile" required></div>
+  <div class="field"><label>Email (optional)</label><input type="email" name="email"></div>
+  <div class="field"><label>Password</label><input type="password" name="password" required></div>
+  <button class="btn btn-primary" type="submit">Register</button>
+</form>
+<p class="muted" style="max-width:420px;font-size:.85rem">
+  OTP verification is simulated in this demo (any code accepted). In production
+  an OTP is sent to the mobile number and verified before activation.
+</p>
+{% endblock %}

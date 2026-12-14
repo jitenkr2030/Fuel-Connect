@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Reports Centre · FuelConnect{% endblock %}
+{% block content %}
+<div class="hero" style="padding:16px 20px"><h1>Reports centre</h1>
+  <p>Every report is exportable as CSV — append <code>?export=csv</code> to any link.</p></div>
+<div class="grid cards">
+  <a class="card" href="{% url 'report_sales' %}"><div class="body"><h3>Sales (daily/monthly)</h3>
+    <p class="muted" style="font-size:.85rem">Gross sales by day or month.</p></div></a>
+  <a class="card" href="{% url 'report_partners' %}"><div class="body"><h3>Partner performance</h3>
+    <p class="muted" style="font-size:.85rem">Gross &amp; orders per pump.</p></div></a>
+  <a class="card" href="{% url 'report_categories' %}"><div class="body"><h3>Category performance</h3>
+    <p class="muted" style="font-size:.85rem">Revenue by catalogue category.</p></div></a>
+  <a class="card" href="{% url 'report_products' %}"><div class="body"><h3>Product performance</h3>
+    <p class="muted" style="font-size:.85rem">Units &amp; revenue per product.</p></div></a>
+  <a class="card" href="{% url 'report_qr_conversion' %}"><div class="body"><h3>QR scan conversion</h3>
+    <p class="muted" style="font-size:.85rem">Scans → paid orders per pump.</p></div></a>
+  <a class="card" href="{% url 'report_customers' %}"><div class="body"><h3>Customer acquisition</h3>
+    <p class="muted" style="font-size:.85rem">Lifetime spend by customer.</p></div></a>
+  <a class="card" href="{% url 'report_refunds' %}"><div class="body"><h3>Refund rate</h3>
+    <p class="muted" style="font-size:.85rem">Refunds &amp; cancellations.</p></div></a>
+  <a class="card" href="{% url 'report_subscriptions' %}"><div class="body"><h3>Subscriptions</h3>
+    <p class="muted" style="font-size:.85rem">Active subscriptions by plan.</p></div></a>
+</div>
+<p style="margin-top:14px"><a href="{% url 'admin_dashboard' %}" class="btn btn-ghost">← Dashboard</a></p>
+{% endblock %}
